@@ -15,12 +15,15 @@ use serde::{Deserialize, Serialize};
 pub struct OrderShipmentAdd200ResponseResult {
     #[serde(rename = "shipment_id", skip_serializing_if = "Option::is_none")]
     pub shipment_id: Option<String>,
+    #[serde(rename = "additional_fields", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub additional_fields: Option<Option<serde_json::Value>>,
 }
 
 impl OrderShipmentAdd200ResponseResult {
     pub fn new() -> OrderShipmentAdd200ResponseResult {
         OrderShipmentAdd200ResponseResult {
             shipment_id: None,
+            additional_fields: None,
         }
     }
 }

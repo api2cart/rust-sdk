@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**order_fulfillment_status_list**](OrderApi.md#order_fulfillment_status_list) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 [**order_info**](OrderApi.md#order_info) | **GET** /order.info.json | order.info
 [**order_invoice_add**](OrderApi.md#order_invoice_add) | **POST** /order.invoice.add.json | order.invoice.add
+[**order_invoice_list**](OrderApi.md#order_invoice_list) | **GET** /order.invoice.list.json | order.invoice.list
 [**order_list**](OrderApi.md#order_list) | **GET** /order.list.json | order.list
 [**order_preestimate_shipping_list**](OrderApi.md#order_preestimate_shipping_list) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
 [**order_refund_add**](OrderApi.md#order_refund_add) | **POST** /order.refund.add.json | order.refund.add
@@ -309,6 +310,45 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## order_invoice_list
+
+> models::ModelResponseOrderInvoiceList order_invoice_list(count, page_cursor, order_ids, ids, store_id, created_from, created_to, modified_from, modified_to, response_fields)
+order.invoice.list
+
+Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**count** | Option<**i32**> | This parameter sets the entity amount that has to be retrieved. Max allowed count=250 |  |[default to 10]
+**page_cursor** | Option<**String**> | Used to retrieve entities via cursor-based pagination (it can't be used with any other filtering parameter) |  |
+**order_ids** | Option<**String**> | Retrieves invoices of the orders specified by order ids |  |
+**ids** | Option<**String**> | Retrieves invoices specified by ids |  |
+**store_id** | Option<**String**> | Retrieves invoices of the store specified by store id. The default store is taken when not specified |  |
+**created_from** | Option<**String**> | Retrieve entities from their creation date |  |
+**created_to** | Option<**String**> | Retrieve entities to their creation date |  |
+**modified_from** | Option<**String**> | Retrieve entities from their modification date |  |
+**modified_to** | Option<**String**> | Retrieve entities to their modification date |  |
+**response_fields** | Option<**String**> | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. |  |[default to {return_code,return_message,pagination,result}]
+
+### Return type
+
+[**models::ModelResponseOrderInvoiceList**](Model_Response_Order_Invoice_List.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

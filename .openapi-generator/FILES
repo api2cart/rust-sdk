@@ -178,6 +178,7 @@ docs/ModelResponseOrderAbandonedList.md
 docs/ModelResponseOrderCount.md
 docs/ModelResponseOrderFinancialStatusList.md
 docs/ModelResponseOrderFulfillmentStatusList.md
+docs/ModelResponseOrderInvoiceList.md
 docs/ModelResponseOrderList.md
 docs/ModelResponseOrderPreestimateShippingList.md
 docs/ModelResponseOrderShipmentEventList.md
@@ -225,7 +226,11 @@ docs/OrderCalculateShippingRate.md
 docs/OrderCalculateSubtotal.md
 docs/OrderCalculateTax.md
 docs/OrderInfo200Response.md
+docs/OrderInvoice.md
 docs/OrderInvoiceAdd.md
+docs/OrderInvoiceComment.md
+docs/OrderInvoiceItem.md
+docs/OrderInvoiceTotals.md
 docs/OrderItem.md
 docs/OrderItemOption.md
 docs/OrderPaymentMethod.md
@@ -414,6 +419,7 @@ docs/ResponseOrderAbandonedListResult.md
 docs/ResponseOrderCountResult.md
 docs/ResponseOrderFinancialStatusListResult.md
 docs/ResponseOrderFulfillmentStatusListResult.md
+docs/ResponseOrderInvoiceListResult.md
 docs/ResponseOrderListResult.md
 docs/ResponseOrderPreestimateShippingListResult.md
 docs/ResponseOrderShipmentEventListResult.md
@@ -660,6 +666,7 @@ src/models/model_response_order_abandoned_list.rs
 src/models/model_response_order_count.rs
 src/models/model_response_order_financial_status_list.rs
 src/models/model_response_order_fulfillment_status_list.rs
+src/models/model_response_order_invoice_list.rs
 src/models/model_response_order_list.rs
 src/models/model_response_order_preestimate_shipping_list.rs
 src/models/model_response_order_shipment_event_list.rs
@@ -707,7 +714,11 @@ src/models/order_calculate_shipping_rate.rs
 src/models/order_calculate_subtotal.rs
 src/models/order_calculate_tax.rs
 src/models/order_info_200_response.rs
+src/models/order_invoice.rs
 src/models/order_invoice_add.rs
+src/models/order_invoice_comment.rs
+src/models/order_invoice_item.rs
+src/models/order_invoice_totals.rs
 src/models/order_item.rs
 src/models/order_item_option.rs
 src/models/order_payment_method.rs
@@ -895,6 +906,7 @@ src/models/response_order_abandoned_list_result.rs
 src/models/response_order_count_result.rs
 src/models/response_order_financial_status_list_result.rs
 src/models/response_order_fulfillment_status_list_result.rs
+src/models/response_order_invoice_list_result.rs
 src/models/response_order_list_result.rs
 src/models/response_order_preestimate_shipping_list_result.rs
 src/models/response_order_shipment_event_list_result.rs

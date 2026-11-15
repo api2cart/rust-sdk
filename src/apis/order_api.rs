@@ -71,6 +71,13 @@ pub enum OrderInvoiceAddError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`order_invoice_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum OrderInvoiceListError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`order_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -733,6 +740,88 @@ pub async fn order_invoice_add(configuration: &configuration::Configuration, ord
     } else {
         let content = resp.text().await?;
         let entity: Option<OrderInvoiceAddError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
+pub async fn order_invoice_list(configuration: &configuration::Configuration, count: Option<i32>, page_cursor: Option<&str>, order_ids: Option<&str>, ids: Option<&str>, store_id: Option<&str>, created_from: Option<&str>, created_to: Option<&str>, modified_from: Option<&str>, modified_to: Option<&str>, response_fields: Option<&str>) -> Result<models::ModelResponseOrderInvoiceList, Error<OrderInvoiceListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_count = count;
+    let p_page_cursor = page_cursor;
+    let p_order_ids = order_ids;
+    let p_ids = ids;
+    let p_store_id = store_id;
+    let p_created_from = created_from;
+    let p_created_to = created_to;
+    let p_modified_from = modified_from;
+    let p_modified_to = modified_to;
+    let p_response_fields = response_fields;
+
+    let uri_str = format!("{}/order.invoice.list.json", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_count {
+        req_builder = req_builder.query(&[("count", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_page_cursor {
+        req_builder = req_builder.query(&[("page_cursor", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_order_ids {
+        req_builder = req_builder.query(&[("order_ids", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_ids {
+        req_builder = req_builder.query(&[("ids", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_store_id {
+        req_builder = req_builder.query(&[("store_id", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_created_from {
+        req_builder = req_builder.query(&[("created_from", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_created_to {
+        req_builder = req_builder.query(&[("created_to", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_modified_from {
+        req_builder = req_builder.query(&[("modified_from", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_modified_to {
+        req_builder = req_builder.query(&[("modified_to", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_response_fields {
+        req_builder = req_builder.query(&[("response_fields", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-store-key", value);
+    };
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("x-api-key", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<OrderInvoiceListError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
