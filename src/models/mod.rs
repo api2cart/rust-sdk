@@ -426,6 +426,8 @@ pub mod order_invoice;
 pub use self::order_invoice::OrderInvoice;
 pub mod order_invoice_add;
 pub use self::order_invoice_add::OrderInvoiceAdd;
+pub mod order_invoice_add_items_inner;
+pub use self::order_invoice_add_items_inner::OrderInvoiceAddItemsInner;
 pub mod order_invoice_comment;
 pub use self::order_invoice_comment::OrderInvoiceComment;
 pub mod order_invoice_item;

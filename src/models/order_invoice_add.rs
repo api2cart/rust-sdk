@@ -13,18 +13,33 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OrderInvoiceAdd {
-    /// Defines the order the document is uploaded for
+    /// Defines the order to invoice
     #[serde(rename = "order_id", skip_serializing_if = "Option::is_none")]
     pub order_id: Option<String>,
-    /// Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
-    #[serde(rename = "shipment_id", skip_serializing_if = "Option::is_none")]
-    pub shipment_id: Option<String>,
     /// Defines the store of the order. The store of the order is taken when not specified
     #[serde(rename = "store_id", skip_serializing_if = "Option::is_none")]
     pub store_id: Option<String>,
+    /// Defines the items of the order to invoice and their quantities. Everything not invoiced yet is invoiced when not specified
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<models::OrderInvoiceAddItemsInner>>,
+    /// Defines the comment of the invoice
+    #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    /// Send the invoice to the customer by email
+    #[serde(rename = "send_notifications", skip_serializing_if = "Option::is_none")]
+    pub send_notifications: Option<bool>,
+    /// Defines whether the invoice captures the payment online, through the payment method, when the method supports it. The payment is captured offline when false
+    #[serde(rename = "is_online", skip_serializing_if = "Option::is_none")]
+    pub is_online: Option<bool>,
+    /// Defines the order status that creates the invoice. Only a status that creates an invoice is accepted. The status of an accepted payment is taken when not specified
+    #[serde(rename = "order_status", skip_serializing_if = "Option::is_none")]
+    pub order_status: Option<String>,
+    /// Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
+    #[serde(rename = "shipment_id", skip_serializing_if = "Option::is_none")]
+    pub shipment_id: Option<String>,
     /// Defines the number of the invoice or credit note as printed on the document
-    #[serde(rename = "number")]
-    pub number: String,
+    #[serde(rename = "number", skip_serializing_if = "Option::is_none")]
+    pub number: Option<String>,
     /// Defines whether the document is an invoice or a credit note for a refund or return
     #[serde(rename = "document_type", skip_serializing_if = "Option::is_none")]
     pub document_type: Option<String>,
@@ -49,12 +64,17 @@ pub struct OrderInvoiceAdd {
 }
 
 impl OrderInvoiceAdd {
-    pub fn new(number: String) -> OrderInvoiceAdd {
+    pub fn new() -> OrderInvoiceAdd {
         OrderInvoiceAdd {
             order_id: None,
-            shipment_id: None,
             store_id: None,
-            number,
+            items: None,
+            comment: None,
+            send_notifications: None,
+            is_online: None,
+            order_status: None,
+            shipment_id: None,
+            number: None,
             document_type: None,
             transaction_id: None,
             total_price: None,

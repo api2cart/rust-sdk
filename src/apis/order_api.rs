@@ -700,7 +700,7 @@ pub async fn order_info(configuration: &configuration::Configuration, id: Option
     }
 }
 
-/// Upload a PDF invoice or credit note of the order to the store. The store checks the document after the upload, so a successful response means it was received, not accepted. Use the returned id to find the result of the check in the store.
+/// Add an invoice to the order. Depending on the platform, the store either creates the invoice itself from the items of the order and numbers it, or takes the PDF invoice or credit note the client made. What the method does on a platform and the parameters the platform takes are given in the description of the method for that platform.
 pub async fn order_invoice_add(configuration: &configuration::Configuration, order_invoice_add: models::OrderInvoiceAdd) -> Result<models::AttributeAdd200Response, Error<OrderInvoiceAddError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_order_invoice_add = order_invoice_add;

@@ -358,6 +358,9 @@ pub struct ProductAdd {
     /// String containing the JSON representation of the supplied data
     #[serde(rename = "marketplace_item_properties", skip_serializing_if = "Option::is_none")]
     pub marketplace_item_properties: Option<String>,
+    /// The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the `id` field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the first economic operator with the VALID status is linked, in the order the store returns them, so pass the ID explicitly when there are several economic operators. If there is none, the offer is created without an economic operator and the response contains a warning. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning.
+    #[serde(rename = "economic_operator_id", skip_serializing_if = "Option::is_none")]
+    pub economic_operator_id: Option<String>,
     /// Is cache clear required
     #[serde(rename = "clear_cache", skip_serializing_if = "Option::is_none")]
     pub clear_cache: Option<bool>,
@@ -512,6 +515,7 @@ impl ProductAdd {
             best_offer: None,
             production_partner_ids: None,
             marketplace_item_properties: None,
+            economic_operator_id: None,
             clear_cache: None,
             viewed_count: None,
             ordered_count: None,

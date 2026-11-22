@@ -307,6 +307,9 @@ pub struct ProductUpdate {
     /// A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method.
     #[serde(rename = "responsible_person_ids", skip_serializing_if = "Option::is_none")]
     pub responsible_person_ids: Option<String>,
+    /// The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the `id` field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the economic operator linked to the offer is not changed. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning.
+    #[serde(rename = "economic_operator_id", skip_serializing_if = "Option::is_none")]
+    pub economic_operator_id: Option<String>,
     /// A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong>
     #[serde(rename = "idempotency_key", skip_serializing_if = "Option::is_none")]
     pub idempotency_key: Option<String>,
@@ -414,6 +417,7 @@ impl ProductUpdate {
             marketplace_item_properties: None,
             manufacturer_ids: None,
             responsible_person_ids: None,
+            economic_operator_id: None,
             idempotency_key: None,
         }
     }
