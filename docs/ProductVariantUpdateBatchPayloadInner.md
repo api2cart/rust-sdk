@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **special_price** | Option<**f64**> |  | [optional]
 **cost_price** | Option<**f64**> |  | [optional]
 **retail_price** | Option<**f64**> |  | [optional]
+**old_price** | Option<**f64**> |  | [optional]
 **advanced_prices** | Option<[**Vec<models::ProductUpdateBatchPayloadInnerAdvancedPricesInner>**](ProductUpdateBatch_payload_inner_advanced_prices_inner.md)> | If an empty array is passed, all entries will be deleted when the 'nested_items_update_behaviour' parameter is set to 'replace'. | [optional]
 **quantity** | Option<**f64**> |  | [optional]
 **reserve_quantity** | Option<**f64**> |  | [optional]

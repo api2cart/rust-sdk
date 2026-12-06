@@ -79,6 +79,9 @@ pub struct ProductVariantAdd {
     /// Defines product's tier prices
     #[serde(rename = "tier_prices", skip_serializing_if = "Option::is_none")]
     pub tier_prices: Option<Vec<models::ProductAddTierPricesInner>>,
+    /// Defines product's advanced prices
+    #[serde(rename = "advanced_prices", skip_serializing_if = "Option::is_none")]
+    pub advanced_prices: Option<Vec<models::ProductAddAdvancedPricesInner>>,
     /// Unit for the price per unit. Must be in allowed list
     #[serde(rename = "measure_unit", skip_serializing_if = "Option::is_none")]
     pub measure_unit: Option<String>,
@@ -103,6 +106,12 @@ pub struct ProductVariantAdd {
     /// Defines inventory tracking for product variant
     #[serde(rename = "manage_stock", skip_serializing_if = "Option::is_none")]
     pub manage_stock: Option<bool>,
+    /// The minimum quantity an order must contain, to be eligible to purchase this product.
+    #[serde(rename = "min_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub min_order_quantity: Option<f64>,
+    /// The maximum quantity an order can contain when purchasing the product.
+    #[serde(rename = "max_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub max_order_quantity: Option<f64>,
     /// Specify the quantity threshold below which the product is considered low in stock
     #[serde(rename = "low_stock_threshold", skip_serializing_if = "Option::is_none")]
     pub low_stock_threshold: Option<f64>,
@@ -220,6 +229,7 @@ impl ProductVariantAdd {
             sprice_modified: None,
             sprice_expire: None,
             tier_prices: None,
+            advanced_prices: None,
             measure_unit: None,
             unit_price: None,
             prices_inc_tax: None,
@@ -228,6 +238,8 @@ impl ProductVariantAdd {
             in_stock: None,
             backorder_status: None,
             manage_stock: None,
+            min_order_quantity: None,
+            max_order_quantity: None,
             low_stock_threshold: None,
             weight: None,
             width: None,

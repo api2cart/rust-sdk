@@ -124,6 +124,9 @@ pub struct ProductVariantUpdate {
     /// Defines the term of special price offer duration
     #[serde(rename = "sprice_expire", skip_serializing_if = "Option::is_none")]
     pub sprice_expire: Option<String>,
+    /// Defines product's advanced prices
+    #[serde(rename = "advanced_prices", skip_serializing_if = "Option::is_none")]
+    pub advanced_prices: Option<Vec<models::ProductAddAdvancedPricesInner>>,
     /// Unit for the price per unit. Must be in allowed list
     #[serde(rename = "measure_unit", skip_serializing_if = "Option::is_none")]
     pub measure_unit: Option<String>,
@@ -235,6 +238,7 @@ impl ProductVariantUpdate {
             fixed_cost_shipping_price: None,
             sprice_create: None,
             sprice_expire: None,
+            advanced_prices: None,
             measure_unit: None,
             unit_price: None,
             weight: None,

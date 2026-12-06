@@ -286,6 +286,7 @@ docs/Product.md
 docs/ProductAdd.md
 docs/ProductAdd200Response.md
 docs/ProductAdd200ResponseResult.md
+docs/ProductAddAdvancedPricesInner.md
 docs/ProductAddBatch.md
 docs/ProductAddBatchPayloadInner.md
 docs/ProductAddBatchPayloadInnerAdvancedPricesInner.md
@@ -775,6 +776,7 @@ src/models/product.rs
 src/models/product_add.rs
 src/models/product_add_200_response.rs
 src/models/product_add_200_response_result.rs
+src/models/product_add_advanced_prices_inner.rs
 src/models/product_add_batch.rs
 src/models/product_add_batch_payload_inner.rs
 src/models/product_add_batch_payload_inner_advanced_prices_inner.rs

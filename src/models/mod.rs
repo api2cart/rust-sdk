@@ -542,6 +542,8 @@ pub mod product_add_200_response;
 pub use self::product_add_200_response::ProductAdd200Response;
 pub mod product_add_200_response_result;
 pub use self::product_add_200_response_result::ProductAdd200ResponseResult;
+pub mod product_add_advanced_prices_inner;
+pub use self::product_add_advanced_prices_inner::ProductAddAdvancedPricesInner;
 pub mod product_add_batch;
 pub use self::product_add_batch::ProductAddBatch;
 pub mod product_add_batch_payload_inner;

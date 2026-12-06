@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **cost_price** | Option<**f64**> | Defines new product's cost price | [optional]
 **fixed_cost_shipping_price** | Option<**f64**> | Specifies product's fixed cost shipping price | [optional]
 **tier_prices** | Option<[**Vec<models::ProductAddTierPricesInner>**](ProductAdd_tier_prices_inner.md)> | Defines product's tier prices | [optional]
+**advanced_prices** | Option<[**Vec<models::ProductAddAdvancedPricesInner>**](ProductAdd_advanced_prices_inner.md)> | Defines product's advanced prices | [optional]
 **group_prices** | Option<[**Vec<models::ProductAddGroupPricesInner>**](ProductAdd_group_prices_inner.md)> | Defines product's group prices | [optional]
 **buyitnow_price** | Option<**f64**> | Defines buy it now value | [optional]
 **reserve_price** | Option<**f64**> | Defines reserve price value | [optional]
@@ -132,6 +133,10 @@ Name | Type | Description | Notes
 **personalization_questions** | Option<[**Vec<models::ProductAddPersonalizationQuestionsInner>**](ProductAdd_personalization_questions_inner.md)> | Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>. | [optional]
 **manufacturer_ids** | Option<**String**> | A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method. | [optional]
 **responsible_person_ids** | Option<**String**> | A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method. | [optional]
+**gpsr_manufacturer_type** | Option<**String**> | Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, <code>economic_operator</code> - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set. | [optional]
+**gpsr_responsible_person_type** | Option<**String**> | Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code> - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set. | [optional]
+**gpsr_serial_number** | Option<**String**> | The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters. | [optional]
+**gpsr_safety_warnings** | Option<**String**> | Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters. | [optional]
 **idempotency_key** | Option<**String**> | A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong> | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

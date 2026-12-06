@@ -94,6 +94,9 @@ pub struct ProductAdd {
     /// Defines product's tier prices
     #[serde(rename = "tier_prices", skip_serializing_if = "Option::is_none")]
     pub tier_prices: Option<Vec<models::ProductAddTierPricesInner>>,
+    /// Defines product's advanced prices
+    #[serde(rename = "advanced_prices", skip_serializing_if = "Option::is_none")]
+    pub advanced_prices: Option<Vec<models::ProductAddAdvancedPricesInner>>,
     /// Defines product's group prices
     #[serde(rename = "group_prices", skip_serializing_if = "Option::is_none")]
     pub group_prices: Option<Vec<models::ProductAddGroupPricesInner>>,
@@ -390,6 +393,18 @@ pub struct ProductAdd {
     /// A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method.
     #[serde(rename = "responsible_person_ids", skip_serializing_if = "Option::is_none")]
     pub responsible_person_ids: Option<String>,
+    /// Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, <code>economic_operator</code> - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set.
+    #[serde(rename = "gpsr_manufacturer_type", skip_serializing_if = "Option::is_none")]
+    pub gpsr_manufacturer_type: Option<String>,
+    /// Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code> - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set.
+    #[serde(rename = "gpsr_responsible_person_type", skip_serializing_if = "Option::is_none")]
+    pub gpsr_responsible_person_type: Option<String>,
+    /// The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters.
+    #[serde(rename = "gpsr_serial_number", skip_serializing_if = "Option::is_none")]
+    pub gpsr_serial_number: Option<String>,
+    /// Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters.
+    #[serde(rename = "gpsr_safety_warnings", skip_serializing_if = "Option::is_none")]
+    pub gpsr_safety_warnings: Option<String>,
     /// A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong>
     #[serde(rename = "idempotency_key", skip_serializing_if = "Option::is_none")]
     pub idempotency_key: Option<String>,
@@ -425,6 +440,7 @@ impl ProductAdd {
             cost_price: None,
             fixed_cost_shipping_price: None,
             tier_prices: None,
+            advanced_prices: None,
             group_prices: None,
             buyitnow_price: None,
             reserve_price: None,
@@ -526,6 +542,10 @@ impl ProductAdd {
             personalization_questions: None,
             manufacturer_ids: None,
             responsible_person_ids: None,
+            gpsr_manufacturer_type: None,
+            gpsr_responsible_person_type: None,
+            gpsr_serial_number: None,
+            gpsr_safety_warnings: None,
             idempotency_key: None,
         }
     }

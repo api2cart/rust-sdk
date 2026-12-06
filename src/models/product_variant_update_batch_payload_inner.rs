@@ -43,6 +43,8 @@ pub struct ProductVariantUpdateBatchPayloadInner {
     pub cost_price: Option<f64>,
     #[serde(rename = "retail_price", skip_serializing_if = "Option::is_none")]
     pub retail_price: Option<f64>,
+    #[serde(rename = "old_price", skip_serializing_if = "Option::is_none")]
+    pub old_price: Option<f64>,
     /// If an empty array is passed, all entries will be deleted when the 'nested_items_update_behaviour' parameter is set to 'replace'.
     #[serde(rename = "advanced_prices", skip_serializing_if = "Option::is_none")]
     pub advanced_prices: Option<Vec<models::ProductUpdateBatchPayloadInnerAdvancedPricesInner>>,
@@ -135,6 +137,7 @@ impl ProductVariantUpdateBatchPayloadInner {
             special_price: None,
             cost_price: None,
             retail_price: None,
+            old_price: None,
             advanced_prices: None,
             quantity: None,
             reserve_quantity: None,
