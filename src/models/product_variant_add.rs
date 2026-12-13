@@ -64,7 +64,7 @@ pub struct ProductVariantAdd {
     /// Defines new product's cost price
     #[serde(rename = "cost_price", skip_serializing_if = "Option::is_none")]
     pub cost_price: Option<f64>,
-    /// Specifies variant's model that has to be added
+    /// Defines new product's variant special price
     #[serde(rename = "special_price", skip_serializing_if = "Option::is_none")]
     pub special_price: Option<f64>,
     /// Defines the date of special price creation

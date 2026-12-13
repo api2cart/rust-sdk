@@ -97,6 +97,12 @@ pub struct ProductVariantUpdate {
     /// Defines the decrement changes in product quantity. Effective only when manage_stock is true.
     #[serde(rename = "reduce_quantity", skip_serializing_if = "Option::is_none")]
     pub reduce_quantity: Option<f64>,
+    /// The minimum quantity an order must contain, to be eligible to purchase this product.
+    #[serde(rename = "min_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub min_order_quantity: Option<f64>,
+    /// The maximum quantity an order can contain when purchasing the product.
+    #[serde(rename = "max_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub max_order_quantity: Option<f64>,
     /// Indicates whether prices include tax.
     #[serde(rename = "prices_inc_tax", skip_serializing_if = "Option::is_none")]
     pub prices_inc_tax: Option<bool>,
@@ -229,6 +235,8 @@ impl ProductVariantUpdate {
             quantity: None,
             increase_quantity: None,
             reduce_quantity: None,
+            min_order_quantity: None,
+            max_order_quantity: None,
             prices_inc_tax: None,
             price: None,
             special_price: None,

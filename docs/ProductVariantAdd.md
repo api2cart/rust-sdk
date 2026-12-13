@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **price** | Option<**f64**> | Defines new product's variant price | [optional]
 **old_price** | Option<**f64**> | Defines product's old price | [optional]
 **cost_price** | Option<**f64**> | Defines new product's cost price | [optional]
-**special_price** | Option<**f64**> | Specifies variant's model that has to be added | [optional]
+**special_price** | Option<**f64**> | Defines new product's variant special price | [optional]
 **sprice_create** | Option<**String**> | Defines the date of special price creation | [optional]
 **sprice_modified** | Option<**String**> | Defines the date of special price modification | [optional]
 **sprice_expire** | Option<**String**> | Defines the term of special price offer duration | [optional]

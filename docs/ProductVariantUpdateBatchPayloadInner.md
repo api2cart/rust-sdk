@@ -41,6 +41,8 @@ Name | Type | Description | Notes
 **is_virtual** | Option<**bool**> |  | [optional]
 **downloadable** | Option<**bool**> |  | [optional]
 **manage_stock** | Option<**bool**> |  | [optional]
+**min_order_quantity** | Option<**i32**> |  | [optional]
+**max_order_quantity** | Option<**i32**> |  | [optional]
 **is_free_shipping** | Option<**bool**> |  | [optional]
 **seo_url** | Option<**String**> |  | [optional]
 **meta_title** | Option<**String**> |  | [optional]

@@ -15,8 +15,8 @@ use serde::{Deserialize, Serialize};
 pub struct ProductAddPersonalizationQuestionsInner {
     #[serde(rename = "question_text")]
     pub question_text: String,
-    #[serde(rename = "instructions", skip_serializing_if = "Option::is_none")]
-    pub instructions: Option<String>,
+    #[serde(rename = "instructions", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub instructions: Option<Option<String>>,
     #[serde(rename = "question_type")]
     pub question_type: QuestionType,
     #[serde(rename = "required")]

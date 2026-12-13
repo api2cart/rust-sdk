@@ -30,6 +30,8 @@ Name | Type | Description | Notes
 **best_offer** | Option<**f64**> |  | [optional]
 **quantity** | Option<**f64**> |  | [optional]
 **manage_stock** | Option<**bool**> |  | [optional]
+**min_order_quantity** | Option<**i32**> |  | [optional]
+**max_order_quantity** | Option<**i32**> |  | [optional]
 **product_type** | Option<**String**> |  | [optional]
 **marketplace_item_properties** | Option<[**serde_json::Value**](.md)> |  | [optional]
 **specifics** | Option<[**serde_json::Value**](.md)> |  | [optional]

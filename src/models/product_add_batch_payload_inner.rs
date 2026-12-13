@@ -65,6 +65,10 @@ pub struct ProductAddBatchPayloadInner {
     pub quantity: Option<f64>,
     #[serde(rename = "manage_stock", skip_serializing_if = "Option::is_none")]
     pub manage_stock: Option<bool>,
+    #[serde(rename = "min_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub min_order_quantity: Option<i32>,
+    #[serde(rename = "max_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub max_order_quantity: Option<i32>,
     #[serde(rename = "product_type", skip_serializing_if = "Option::is_none")]
     pub product_type: Option<String>,
     #[serde(rename = "marketplace_item_properties", skip_serializing_if = "Option::is_none")]
@@ -192,6 +196,8 @@ impl ProductAddBatchPayloadInner {
             best_offer: None,
             quantity: None,
             manage_stock: None,
+            min_order_quantity: None,
+            max_order_quantity: None,
             product_type: None,
             marketplace_item_properties: None,
             specifics: None,

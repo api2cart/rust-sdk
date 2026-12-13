@@ -32,6 +32,8 @@ Name | Type | Description | Notes
 **quantity** | Option<**f64**> | Defines new products' variants quantity. Effective only when manage_stock is true — otherwise the value is ignored. To enable stock tracking and set a quantity in one call, pass manage_stock=true together with quantity. | [optional]
 **increase_quantity** | Option<**f64**> | Defines the incremental changes in product quantity. Effective only when manage_stock is true — otherwise the value is ignored. | [optional][default to 0]
 **reduce_quantity** | Option<**f64**> | Defines the decrement changes in product quantity. Effective only when manage_stock is true. | [optional][default to 0]
+**min_order_quantity** | Option<**f64**> | The minimum quantity an order must contain, to be eligible to purchase this product. | [optional]
+**max_order_quantity** | Option<**f64**> | The maximum quantity an order can contain when purchasing the product. | [optional]
 **prices_inc_tax** | Option<**bool**> | Indicates whether prices include tax. | [optional][default to false]
 **price** | Option<**f64**> | Defines new product's variant price | [optional]
 **special_price** | Option<**f64**> | Defines new product's variant special price | [optional]

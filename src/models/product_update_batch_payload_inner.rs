@@ -84,6 +84,10 @@ pub struct ProductUpdateBatchPayloadInner {
     pub weight_unit: Option<String>,
     #[serde(rename = "manage_stock", skip_serializing_if = "Option::is_none")]
     pub manage_stock: Option<bool>,
+    #[serde(rename = "min_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub min_order_quantity: Option<i32>,
+    #[serde(rename = "max_order_quantity", skip_serializing_if = "Option::is_none")]
+    pub max_order_quantity: Option<i32>,
     #[serde(rename = "in_stock", skip_serializing_if = "Option::is_none")]
     pub in_stock: Option<bool>,
     #[serde(rename = "backorder_status", skip_serializing_if = "Option::is_none")]
@@ -186,6 +190,8 @@ impl ProductUpdateBatchPayloadInner {
             dimensions_unit: None,
             weight_unit: None,
             manage_stock: None,
+            min_order_quantity: None,
+            max_order_quantity: None,
             in_stock: None,
             backorder_status: None,
             is_free_shipping: None,

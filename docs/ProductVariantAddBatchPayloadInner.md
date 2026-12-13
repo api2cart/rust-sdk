@@ -31,6 +31,8 @@ Name | Type | Description | Notes
 **warehouse_id** | Option<**String**> |  | [optional]
 **quantity** | Option<**f64**> |  | [optional]
 **manage_stock** | Option<**bool**> |  | [optional]
+**min_order_quantity** | Option<**i32**> |  | [optional]
+**max_order_quantity** | Option<**i32**> |  | [optional]
 **in_stock** | Option<**bool**> |  | [optional]
 **store_id** | Option<**String**> |  | [optional]
 **lang_id** | Option<**String**> |  | [optional]

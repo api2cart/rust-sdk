@@ -79,7 +79,7 @@ pub struct ProductAdd {
     /// Defines product's old price
     #[serde(rename = "old_price", skip_serializing_if = "Option::is_none")]
     pub old_price: Option<f64>,
-    /// Defines product's model that has to be added
+    /// Defines product's special price that has to be added
     #[serde(rename = "special_price", skip_serializing_if = "Option::is_none")]
     pub special_price: Option<f64>,
     /// This parameter is deprecated. Please use the <strong>old_price</strong> parameter instead.
@@ -382,9 +382,7 @@ pub struct ProductAdd {
     /// Add Return Policy Id
     #[serde(rename = "return_policy_id", skip_serializing_if = "Option::is_none")]
     pub return_policy_id: Option<i32>,
-    #[serde(rename = "personalization_details", skip_serializing_if = "Option::is_none")]
-    pub personalization_details: Option<Box<models::ProductAddPersonalizationDetails>>,
-    /// Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>.
+    /// Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing.
     #[serde(rename = "personalization_questions", skip_serializing_if = "Option::is_none")]
     pub personalization_questions: Option<Vec<models::ProductAddPersonalizationQuestionsInner>>,
     /// A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method.
@@ -538,7 +536,6 @@ impl ProductAdd {
             vendor_id: None,
             shop_section_id: None,
             return_policy_id: None,
-            personalization_details: None,
             personalization_questions: None,
             manufacturer_ids: None,
             responsible_person_ids: None,
