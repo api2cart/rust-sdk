@@ -109,7 +109,7 @@ pub struct ProductVariantUpdate {
     /// Defines new product's variant price
     #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
-    /// Defines new product's variant special price
+    /// Defines new product's variant special price.<br/>On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price
     #[serde(rename = "special_price", skip_serializing_if = "Option::is_none")]
     pub special_price: Option<f64>,
     /// Defines new product's retail price

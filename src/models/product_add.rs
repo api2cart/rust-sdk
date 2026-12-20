@@ -79,7 +79,7 @@ pub struct ProductAdd {
     /// Defines product's old price
     #[serde(rename = "old_price", skip_serializing_if = "Option::is_none")]
     pub old_price: Option<f64>,
-    /// Defines product's special price that has to be added
+    /// Defines product's special price that has to be added.<br/>On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning
     #[serde(rename = "special_price", skip_serializing_if = "Option::is_none")]
     pub special_price: Option<f64>,
     /// This parameter is deprecated. Please use the <strong>old_price</strong> parameter instead.

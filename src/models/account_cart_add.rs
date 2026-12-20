@@ -289,6 +289,9 @@ pub struct AccountCartAdd {
     /// Shopify Client ID
     #[serde(rename = "shopify_client_id", skip_serializing_if = "Option::is_none")]
     pub shopify_client_id: Option<String>,
+    /// Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update
+    #[serde(rename = "shopify_refresh_token", skip_serializing_if = "Option::is_none")]
+    pub shopify_refresh_token: Option<String>,
     /// Shopify API Key
     #[serde(rename = "shopify_api_key", skip_serializing_if = "Option::is_none")]
     pub shopify_api_key: Option<String>,
@@ -674,6 +677,7 @@ impl AccountCartAdd {
             shopline_shared_secret: None,
             shopify_access_token: None,
             shopify_client_id: None,
+            shopify_refresh_token: None,
             shopify_api_key: None,
             shopify_api_password: None,
             shopify_shared_secret: None,

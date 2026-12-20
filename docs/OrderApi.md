@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**order_fulfillment_status_list**](OrderApi.md#order_fulfillment_status_list) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 [**order_info**](OrderApi.md#order_info) | **GET** /order.info.json | order.info
 [**order_invoice_add**](OrderApi.md#order_invoice_add) | **POST** /order.invoice.add.json | order.invoice.add
+[**order_invoice_delete**](OrderApi.md#order_invoice_delete) | **DELETE** /order.invoice.delete.json | order.invoice.delete
 [**order_invoice_list**](OrderApi.md#order_invoice_list) | **GET** /order.invoice.list.json | order.invoice.list
 [**order_list**](OrderApi.md#order_list) | **GET** /order.list.json | order.list
 [**order_preestimate_shipping_list**](OrderApi.md#order_preestimate_shipping_list) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
@@ -310,6 +311,38 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## order_invoice_delete
+
+> models::AttributeValueDelete200Response order_invoice_delete(id, order_id, store_id)
+order.invoice.delete
+
+Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | Defines the invoice to delete, specified by the id order.invoice.list gives | [required] |
+**order_id** | **String** | Defines the order of the invoice | [required] |
+**store_id** | Option<**String**> | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to |  |
+
+### Return type
+
+[**models::AttributeValueDelete200Response**](AttributeValueDelete_200_response.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

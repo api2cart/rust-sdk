@@ -36,7 +36,7 @@ Name | Type | Description | Notes
 **max_order_quantity** | Option<**f64**> | The maximum quantity an order can contain when purchasing the product. | [optional]
 **prices_inc_tax** | Option<**bool**> | Indicates whether prices include tax. | [optional][default to false]
 **price** | Option<**f64**> | Defines new product's variant price | [optional]
-**special_price** | Option<**f64**> | Defines new product's variant special price | [optional]
+**special_price** | Option<**f64**> | Defines new product's variant special price.<br/>On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price | [optional]
 **retail_price** | Option<**f64**> | Defines new product's retail price | [optional]
 **old_price** | Option<**f64**> | Defines product's old price | [optional]
 **cost_price** | Option<**f64**> | Defines new product's cost price | [optional]

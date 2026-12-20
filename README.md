@@ -117,6 +117,7 @@ Class | Method | HTTP request | Description
 *OrderApi* | [**order_fulfillment_status_list**](docs/OrderApi.md#order_fulfillment_status_list) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 *OrderApi* | [**order_info**](docs/OrderApi.md#order_info) | **GET** /order.info.json | order.info
 *OrderApi* | [**order_invoice_add**](docs/OrderApi.md#order_invoice_add) | **POST** /order.invoice.add.json | order.invoice.add
+*OrderApi* | [**order_invoice_delete**](docs/OrderApi.md#order_invoice_delete) | **DELETE** /order.invoice.delete.json | order.invoice.delete
 *OrderApi* | [**order_invoice_list**](docs/OrderApi.md#order_invoice_list) | **GET** /order.invoice.list.json | order.invoice.list
 *OrderApi* | [**order_list**](docs/OrderApi.md#order_list) | **GET** /order.list.json | order.list
 *OrderApi* | [**order_preestimate_shipping_list**](docs/OrderApi.md#order_preestimate_shipping_list) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
