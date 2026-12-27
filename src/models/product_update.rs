@@ -40,7 +40,7 @@ pub struct ProductUpdate {
     /// Defines product's old price
     #[serde(rename = "old_price", skip_serializing_if = "Option::is_none")]
     pub old_price: Option<f64>,
-    /// Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price
+    /// Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price<br/>On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning
     #[serde(rename = "special_price", skip_serializing_if = "Option::is_none")]
     pub special_price: Option<f64>,
     /// Defines the date of special price creation

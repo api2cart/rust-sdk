@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **prices_inc_tax** | Option<**bool**> | Indicates whether prices include tax. | [optional][default to false]
 **price** | Option<**f64**> | Defines new product's price | [optional]
 **old_price** | Option<**f64**> | Defines product's old price | [optional]
-**special_price** | Option<**f64**> | Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price | [optional]
+**special_price** | Option<**f64**> | Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price<br/>On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning | [optional]
 **sprice_create** | Option<**String**> | Defines the date of special price creation | [optional]
 **sprice_expire** | Option<**String**> | Defines the term of special price offer duration | [optional]
 **cost_price** | Option<**f64**> | Defines new product's cost price | [optional]

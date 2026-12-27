@@ -929,7 +929,7 @@ pub async fn product_child_item_info(configuration: &configuration::Configuratio
 }
 
 /// Get a list of a product's child items, such as variants or bundle components. The total_count field in the response indicates the total number of items in the context of the current filter.
-pub async fn product_child_item_list(configuration: &configuration::Configuration, start: Option<i32>, count: Option<i32>, page_cursor: Option<&str>, product_id: Option<&str>, product_ids: Option<&str>, sku: Option<&str>, store_id: Option<&str>, lang_id: Option<&str>, currency_id: Option<&str>, avail_sale: Option<bool>, find_value: Option<&str>, find_where: Option<&str>, created_from: Option<&str>, created_to: Option<&str>, modified_from: Option<&str>, modified_to: Option<&str>, return_global: Option<bool>, response_fields: Option<&str>, params: Option<&str>, exclude: Option<&str>, report_request_id: Option<&str>, disable_report_cache: Option<bool>, use_latest_api_version: Option<bool>) -> Result<models::ModelResponseProductChildItemList, Error<ProductChildItemListError>> {
+pub async fn product_child_item_list(configuration: &configuration::Configuration, start: Option<i32>, count: Option<i32>, page_cursor: Option<&str>, product_id: Option<&str>, product_ids: Option<&str>, sku: Option<&str>, store_id: Option<&str>, lang_id: Option<&str>, currency_id: Option<&str>, avail_sale: Option<bool>, find_value: Option<&str>, find_where: Option<&str>, created_from: Option<&str>, created_to: Option<&str>, modified_from: Option<&str>, modified_to: Option<&str>, group_ids: Option<&str>, return_global: Option<bool>, response_fields: Option<&str>, params: Option<&str>, exclude: Option<&str>, report_request_id: Option<&str>, disable_report_cache: Option<bool>, use_latest_api_version: Option<bool>) -> Result<models::ModelResponseProductChildItemList, Error<ProductChildItemListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_start = start;
     let p_count = count;
@@ -947,6 +947,7 @@ pub async fn product_child_item_list(configuration: &configuration::Configuratio
     let p_created_to = created_to;
     let p_modified_from = modified_from;
     let p_modified_to = modified_to;
+    let p_group_ids = group_ids;
     let p_return_global = return_global;
     let p_response_fields = response_fields;
     let p_params = params;
@@ -1005,6 +1006,9 @@ pub async fn product_child_item_list(configuration: &configuration::Configuratio
     }
     if let Some(ref param_value) = p_modified_to {
         req_builder = req_builder.query(&[("modified_to", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_group_ids {
+        req_builder = req_builder.query(&[("group_ids", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_return_global {
         req_builder = req_builder.query(&[("return_global", &param_value.to_string())]);

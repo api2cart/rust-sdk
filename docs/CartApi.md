@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**cart_meta_data_unset**](CartApi.md#cart_meta_data_unset) | **DELETE** /cart.meta_data.unset.json | cart.meta_data.unset
 [**cart_methods**](CartApi.md#cart_methods) | **GET** /cart.methods.json | cart.methods
 [**cart_plugin_list**](CartApi.md#cart_plugin_list) | **GET** /cart.plugin.list.json | cart.plugin.list
+[**cart_proxy_call**](CartApi.md#cart_proxy_call) | **POST** /cart.proxy_call.json | cart.proxy_call
 [**cart_script_add**](CartApi.md#cart_script_add) | **POST** /cart.script.add.json | cart.script.add
 [**cart_script_delete**](CartApi.md#cart_script_delete) | **DELETE** /cart.script.delete.json | cart.script.delete
 [**cart_script_list**](CartApi.md#cart_script_list) | **GET** /cart.script.list.json | cart.script.list
@@ -637,6 +638,36 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## cart_proxy_call
+
+> models::ModelResponseCartProxyCall cart_proxy_call(cart_proxy_call)
+cart.proxy_call
+
+Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**cart_proxy_call** | [**CartProxyCall**](CartProxyCall.md) |  | [required] |
+
+### Return type
+
+[**models::ModelResponseCartProxyCall**](Model_Response_Cart_ProxyCall.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

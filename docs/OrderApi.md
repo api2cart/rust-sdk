@@ -141,7 +141,7 @@ Name | Type | Description  | Required | Notes
 
 ## order_count
 
-> models::ModelResponseOrderCount order_count(order_ids, ids, customer_id, store_id, customer_email, order_status, order_status_ids, ebay_order_status, financial_status, financial_status_ids, fulfillment_channel, fulfillment_status, shipping_method, delivery_method, tags, ship_node_type, created_from, created_to, modified_from, modified_to, use_latest_api_version, vendor_id)
+> models::ModelResponseOrderCount order_count(order_ids, ids, customer_id, store_id, customer_email, order_status, order_status_ids, ebay_order_status, financial_status, financial_status_ids, fulfillment_channel, fulfillment_status, return_status, shipping_method, delivery_method, tags, ship_node_type, created_from, created_to, modified_from, modified_to, use_latest_api_version, vendor_id)
 order.count
 
 Count orders in store
@@ -163,6 +163,7 @@ Name | Type | Description  | Required | Notes
 **financial_status_ids** | Option<[**Vec<String>**](String.md)> | Retrieves orders count specified by financial status ids |  |
 **fulfillment_channel** | Option<**String**> | Retrieves order with a fulfillment channel |  |
 **fulfillment_status** | Option<**String**> | Create order with fulfillment status |  |
+**return_status** | Option<**String**> | Counts orders quantity specified by return status |  |
 **shipping_method** | Option<**String**> | Retrieve entities according to shipping method |  |
 **delivery_method** | Option<**String**> | Retrieves order with delivery method |  |
 **tags** | Option<**String**> | Order tags |  |

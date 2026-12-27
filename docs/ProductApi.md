@@ -353,7 +353,7 @@ Name | Type | Description  | Required | Notes
 
 ## product_child_item_list
 
-> models::ModelResponseProductChildItemList product_child_item_list(start, count, page_cursor, product_id, product_ids, sku, store_id, lang_id, currency_id, avail_sale, find_value, find_where, created_from, created_to, modified_from, modified_to, return_global, response_fields, params, exclude, report_request_id, disable_report_cache, use_latest_api_version)
+> models::ModelResponseProductChildItemList product_child_item_list(start, count, page_cursor, product_id, product_ids, sku, store_id, lang_id, currency_id, avail_sale, find_value, find_where, created_from, created_to, modified_from, modified_to, group_ids, return_global, response_fields, params, exclude, report_request_id, disable_report_cache, use_latest_api_version)
 product.child_item.list
 
 Get a list of a product's child items, such as variants or bundle components. The total_count field in the response indicates the total number of items in the context of the current filter.
@@ -379,6 +379,7 @@ Name | Type | Description  | Required | Notes
 **created_to** | Option<**String**> | Retrieve entities to their creation date |  |
 **modified_from** | Option<**String**> | Retrieve entities from their modification date |  |
 **modified_to** | Option<**String**> | Retrieve entities to their modification date |  |
+**group_ids** | Option<**String**> | Retrieves the prices of price lists in advanced_price only for the customer groups specified by their ids; 0 stands for the price lists assigned to no group. Filters only the items of advanced_price, not the child items themselves |  |
 **return_global** | Option<**bool**> | Determines the type of products to be returned. If set to 'true', only global products will be returned; if set to 'false', only local products will be returned. |  |[default to false]
 **response_fields** | Option<**String**> | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. |  |
 **params** | Option<**String**> | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve |  |[default to force_all]

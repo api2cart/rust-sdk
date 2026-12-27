@@ -210,6 +210,9 @@ pub struct ProductAdd {
     /// Defines image's name
     #[serde(rename = "image_name", skip_serializing_if = "Option::is_none")]
     pub image_name: Option<String>,
+    /// Content (body) of the image file encoded in base64, an alternative to image_url. Can't be used together with image_url
+    #[serde(rename = "image_content", skip_serializing_if = "Option::is_none")]
+    pub image_content: Option<String>,
     /// Image Url
     #[serde(rename = "additional_image_urls", skip_serializing_if = "Option::is_none")]
     pub additional_image_urls: Option<Vec<String>>,
@@ -477,6 +480,7 @@ impl ProductAdd {
             brand_name: None,
             image_url: None,
             image_name: None,
+            image_content: None,
             additional_image_urls: None,
             files: None,
             size_chart: None,

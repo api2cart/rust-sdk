@@ -132,7 +132,7 @@ Name | Type | Description  | Required | Notes
 **ebay_access_token** | Option<**String**> | Used to authenticate API requests. |  |
 **ebay_refresh_token** | Option<**String**> | Used to renew the access token. |  |
 **ebay_environment** | Option<**String**> | eBay environment |  |
-**ebay_site_id** | Option<**i32**> | eBay global ID |  |[default to 0]
+**ebay_site_id** | Option<**i32**> | eBay global ID |  |
 **ecwid_acess_token** | Option<**String**> | Access token authorizing the app to access resources on behalf of a user |  |
 **ecwid_store_id** | Option<**String**> | Store Id |  |
 **lazada_app_id** | Option<**String**> | Lazada App ID |  |

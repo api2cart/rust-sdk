@@ -70,6 +70,7 @@ Name | Type | Description | Notes
 **brand_name** | Option<**String**> | Defines product brand name | [optional]
 **image_url** | Option<**String**> | Image Url | [optional]
 **image_name** | Option<**String**> | Defines image's name | [optional]
+**image_content** | Option<**String**> | Content (body) of the image file encoded in base64, an alternative to image_url. Can't be used together with image_url | [optional]
 **additional_image_urls** | Option<**Vec<String>**> | Image Url | [optional]
 **files** | Option<[**Vec<models::ProductAddFilesInner>**](ProductAdd_files_inner.md)> | File Url | [optional]
 **size_chart** | Option<[**models::ProductAddSizeChart**](ProductAdd_size_chart.md)> |  | [optional]

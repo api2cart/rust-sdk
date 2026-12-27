@@ -78,6 +78,7 @@ Class | Method | HTTP request | Description
 *CartApi* | [**cart_meta_data_unset**](docs/CartApi.md#cart_meta_data_unset) | **DELETE** /cart.meta_data.unset.json | cart.meta_data.unset
 *CartApi* | [**cart_methods**](docs/CartApi.md#cart_methods) | **GET** /cart.methods.json | cart.methods
 *CartApi* | [**cart_plugin_list**](docs/CartApi.md#cart_plugin_list) | **GET** /cart.plugin.list.json | cart.plugin.list
+*CartApi* | [**cart_proxy_call**](docs/CartApi.md#cart_proxy_call) | **POST** /cart.proxy_call.json | cart.proxy_call
 *CartApi* | [**cart_script_add**](docs/CartApi.md#cart_script_add) | **POST** /cart.script.add.json | cart.script.add
 *CartApi* | [**cart_script_delete**](docs/CartApi.md#cart_script_delete) | **DELETE** /cart.script.delete.json | cart.script.delete
 *CartApi* | [**cart_script_list**](docs/CartApi.md#cart_script_list) | **GET** /cart.script.list.json | cart.script.list
@@ -273,6 +274,8 @@ Class | Method | HTTP request | Description
  - [CartPickupLocation](docs/CartPickupLocation.md)
  - [CartPluginList200Response](docs/CartPluginList200Response.md)
  - [CartPluginList200ResponseResult](docs/CartPluginList200ResponseResult.md)
+ - [CartProxyCall](docs/CartProxyCall.md)
+ - [CartProxyCallQueryInner](docs/CartProxyCallQueryInner.md)
  - [CartScriptAdd200Response](docs/CartScriptAdd200Response.md)
  - [CartScriptAdd200ResponseResult](docs/CartScriptAdd200ResponseResult.md)
  - [CartShippingMethod](docs/CartShippingMethod.md)
@@ -331,6 +334,7 @@ Class | Method | HTTP request | Description
  - [CustomerWishListItem](docs/CustomerWishListItem.md)
  - [Discount](docs/Discount.md)
  - [GiftCard](docs/GiftCard.md)
+ - [HttpHeader](docs/HttpHeader.md)
  - [Image](docs/Image.md)
  - [Info](docs/Info.md)
  - [Language](docs/Language.md)
@@ -351,6 +355,7 @@ Class | Method | HTTP request | Description
  - [ModelResponseCartGiftcardCount](docs/ModelResponseCartGiftcardCount.md)
  - [ModelResponseCartMetaDataList](docs/ModelResponseCartMetaDataList.md)
  - [ModelResponseCartMethods](docs/ModelResponseCartMethods.md)
+ - [ModelResponseCartProxyCall](docs/ModelResponseCartProxyCall.md)
  - [ModelResponseCartScriptList](docs/ModelResponseCartScriptList.md)
  - [ModelResponseCartShippingZonesList](docs/ModelResponseCartShippingZonesList.md)
  - [ModelResponseCategoryAssign](docs/ModelResponseCategoryAssign.md)
@@ -591,6 +596,7 @@ Class | Method | HTTP request | Description
  - [ResponseCartGiftcardListResult](docs/ResponseCartGiftcardListResult.md)
  - [ResponseCartMetaDataListResult](docs/ResponseCartMetaDataListResult.md)
  - [ResponseCartMethodsResult](docs/ResponseCartMethodsResult.md)
+ - [ResponseCartProxyCallResult](docs/ResponseCartProxyCallResult.md)
  - [ResponseCartScriptListResult](docs/ResponseCartScriptListResult.md)
  - [ResponseCartShippingZonesListResult](docs/ResponseCartShippingZonesListResult.md)
  - [ResponseCategoryAssignResult](docs/ResponseCategoryAssignResult.md)

@@ -403,7 +403,7 @@ pub async fn order_calculate(configuration: &configuration::Configuration, order
 }
 
 /// Count orders in store
-pub async fn order_count(configuration: &configuration::Configuration, order_ids: Option<&str>, ids: Option<&str>, customer_id: Option<&str>, store_id: Option<&str>, customer_email: Option<&str>, order_status: Option<&str>, order_status_ids: Option<Vec<String>>, ebay_order_status: Option<&str>, financial_status: Option<&str>, financial_status_ids: Option<Vec<String>>, fulfillment_channel: Option<&str>, fulfillment_status: Option<&str>, shipping_method: Option<&str>, delivery_method: Option<&str>, tags: Option<&str>, ship_node_type: Option<&str>, created_from: Option<&str>, created_to: Option<&str>, modified_from: Option<&str>, modified_to: Option<&str>, use_latest_api_version: Option<bool>, vendor_id: Option<&str>) -> Result<models::ModelResponseOrderCount, Error<OrderCountError>> {
+pub async fn order_count(configuration: &configuration::Configuration, order_ids: Option<&str>, ids: Option<&str>, customer_id: Option<&str>, store_id: Option<&str>, customer_email: Option<&str>, order_status: Option<&str>, order_status_ids: Option<Vec<String>>, ebay_order_status: Option<&str>, financial_status: Option<&str>, financial_status_ids: Option<Vec<String>>, fulfillment_channel: Option<&str>, fulfillment_status: Option<&str>, return_status: Option<&str>, shipping_method: Option<&str>, delivery_method: Option<&str>, tags: Option<&str>, ship_node_type: Option<&str>, created_from: Option<&str>, created_to: Option<&str>, modified_from: Option<&str>, modified_to: Option<&str>, use_latest_api_version: Option<bool>, vendor_id: Option<&str>) -> Result<models::ModelResponseOrderCount, Error<OrderCountError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_order_ids = order_ids;
     let p_ids = ids;
@@ -417,6 +417,7 @@ pub async fn order_count(configuration: &configuration::Configuration, order_ids
     let p_financial_status_ids = financial_status_ids;
     let p_fulfillment_channel = fulfillment_channel;
     let p_fulfillment_status = fulfillment_status;
+    let p_return_status = return_status;
     let p_shipping_method = shipping_method;
     let p_delivery_method = delivery_method;
     let p_tags = tags;
@@ -472,6 +473,9 @@ pub async fn order_count(configuration: &configuration::Configuration, order_ids
     }
     if let Some(ref param_value) = p_fulfillment_status {
         req_builder = req_builder.query(&[("fulfillment_status", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_return_status {
+        req_builder = req_builder.query(&[("return_status", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_shipping_method {
         req_builder = req_builder.query(&[("shipping_method", &param_value.to_string())]);

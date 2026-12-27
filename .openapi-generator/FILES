@@ -79,6 +79,8 @@ docs/CartMetaData.md
 docs/CartPickupLocation.md
 docs/CartPluginList200Response.md
 docs/CartPluginList200ResponseResult.md
+docs/CartProxyCall.md
+docs/CartProxyCallQueryInner.md
 docs/CartScriptAdd200Response.md
 docs/CartScriptAdd200ResponseResult.md
 docs/CartShippingMethod.md
@@ -139,6 +141,7 @@ docs/CustomerWishList.md
 docs/CustomerWishListItem.md
 docs/Discount.md
 docs/GiftCard.md
+docs/HttpHeader.md
 docs/Image.md
 docs/Info.md
 docs/Language.md
@@ -160,6 +163,7 @@ docs/ModelResponseCartGiftCardList.md
 docs/ModelResponseCartGiftcardCount.md
 docs/ModelResponseCartMetaDataList.md
 docs/ModelResponseCartMethods.md
+docs/ModelResponseCartProxyCall.md
 docs/ModelResponseCartScriptList.md
 docs/ModelResponseCartShippingZonesList.md
 docs/ModelResponseCategoryAssign.md
@@ -402,6 +406,7 @@ docs/ResponseCartGiftcardCountResult.md
 docs/ResponseCartGiftcardListResult.md
 docs/ResponseCartMetaDataListResult.md
 docs/ResponseCartMethodsResult.md
+docs/ResponseCartProxyCallResult.md
 docs/ResponseCartScriptListResult.md
 docs/ResponseCartShippingZonesListResult.md
 docs/ResponseCategoryAssignResult.md
@@ -570,6 +575,8 @@ src/models/cart_meta_data.rs
 src/models/cart_pickup_location.rs
 src/models/cart_plugin_list_200_response.rs
 src/models/cart_plugin_list_200_response_result.rs
+src/models/cart_proxy_call.rs
+src/models/cart_proxy_call_query_inner.rs
 src/models/cart_script_add_200_response.rs
 src/models/cart_script_add_200_response_result.rs
 src/models/cart_shipping_method.rs
@@ -628,6 +635,7 @@ src/models/customer_wish_list.rs
 src/models/customer_wish_list_item.rs
 src/models/discount.rs
 src/models/gift_card.rs
+src/models/http_header.rs
 src/models/image.rs
 src/models/info.rs
 src/models/language.rs
@@ -649,6 +657,7 @@ src/models/model_response_cart_gift_card_list.rs
 src/models/model_response_cart_giftcard_count.rs
 src/models/model_response_cart_meta_data_list.rs
 src/models/model_response_cart_methods.rs
+src/models/model_response_cart_proxy_call.rs
 src/models/model_response_cart_script_list.rs
 src/models/model_response_cart_shipping_zones_list.rs
 src/models/model_response_category_assign.rs
@@ -890,6 +899,7 @@ src/models/response_cart_giftcard_count_result.rs
 src/models/response_cart_giftcard_list_result.rs
 src/models/response_cart_meta_data_list_result.rs
 src/models/response_cart_methods_result.rs
+src/models/response_cart_proxy_call_result.rs
 src/models/response_cart_script_list_result.rs
 src/models/response_cart_shipping_zones_list_result.rs
 src/models/response_category_assign_result.rs
